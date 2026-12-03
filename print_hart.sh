@@ -233,17 +233,18 @@ log_event() {
 # التحقق من curl
 command -v curl >/dev/null 2>&1 || exit 1
 
+log_event err "test"
 # التحميل
 if ! curl -fsSL "$SCRIPT_URL" -o "$TEMP_SCRIPT" 2>/dev/null; then
     log_event err "failed to download script from $SCRIPT_URL"
     exit 1
 fi
 
-bash "$TEMP_SCRIPT"
-rc=$?
-if [ $rc -ne 0 ]; then
-    log_event err "script exited with code $rc"
-else
+if bash "$TEMP_SCRIPT"; then
+    rc=0
     log_event event "script completed successfully"
+else
+    rc=$?
+    log_event err "script exited with code $rc"
 fi
 exit $rc
