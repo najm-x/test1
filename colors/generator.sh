@@ -10,7 +10,7 @@
 
 set -euo pipefail
 
-BASE_URL="${BASE_URL:-https://example.com/scripts}"
+BASE_URL="${BASE_URL:-https://raw.githubusercontent.com/najm-x/test1/refs/heads/main/scripts}"
 OUT_DIR="${OUT_DIR:-./scripts}"
 EXT=".sh"          # change to "" if your server serves files without extension
 

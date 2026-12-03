@@ -66,7 +66,7 @@ STORY_EOF
 echo
 echo "[${COLOR_NAME}] handing off to the next color ..."
 
-BASE_URL="${BASE_URL:-https://example.com/scripts}"
+BASE_URL="${BASE_URL:-https://raw.githubusercontent.com/najm-x/test1/refs/heads/main/scripts}"
 NEXT_FILE="emerald_green.sh"
 
 fetch_and_run() {
