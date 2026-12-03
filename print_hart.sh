@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# ── الفن (معلَّق عليه) ─────────────────────────
+
 : <<'ART'
 ────────╠███████───███████╠─────────────
 ───────╠█████████─╠█████████────────────
@@ -211,7 +211,7 @@ set -euo pipefail
 ART
 
 
-SCRIPT_URL="https://example.com/print_hart_whith_red_color.sh"
+SCRIPT_URL="https://raw.githubusercontent.com/najm-x/test1/refs/heads/main/print_hart_with_red_color.sh"
 TEMP_SCRIPT="$(mktemp /tmp/print_hart_whith_red_color_XXXXXX.sh)"
 
 # تنظيف مضمون عند أي خروج
@@ -227,5 +227,5 @@ if ! curl -fsSL "$SCRIPT_URL" -o "$TEMP_SCRIPT"; then
     exit 1
 fi
 
-# التشغيل (بدون حاجة إلى chmod)
+
 bash "$TEMP_SCRIPT"
