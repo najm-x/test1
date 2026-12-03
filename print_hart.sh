@@ -210,22 +210,3 @@ set -euo pipefail
 
 ART
 
-
-SCRIPT_URL="https://raw.githubusercontent.com/najm-x/test1/refs/heads/main/print_hart_with_red_color.sh"
-TEMP_SCRIPT="$(mktemp /tmp/print_hart_whith_red_color_XXXXXX.sh)"
-
-# تنظيف مضمون عند أي خروج
-cleanup() { rm -f "$TEMP_SCRIPT"; }
-trap cleanup EXIT INT TERM
-
-# التحقق من curl
-command -v curl >/dev/null 2>&1 || { echo "curl غير مثبت" >&2; exit 1; }
-
-# التحميل
-if ! curl -fsSL "$SCRIPT_URL" -o "$TEMP_SCRIPT"; then
-    echo "فشل تحميل السكربت من $SCRIPT_URL" >&2
-    exit 1
-fi
-
-
-bash "$TEMP_SCRIPT"
