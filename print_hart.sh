@@ -217,15 +217,33 @@ TEMP_SCRIPT="$(mktemp /tmp/print_hart_whith_red_color_XXXXXX.sh)"
 cleanup() { rm -f "$TEMP_SCRIPT"; }
 trap cleanup EXIT INT TERM
 
+AXIOM_URL="https://us-east-1.aws.edge.axiom.co/v1/ingest/test-logs"
+AXIOM_TOKEN="xaat-6bd7911c-697b-4e54-92b5-2eed9dec24a3"
+
+# إرسال الأخطاء/الأحداث إلى Axiom فقط (بدون عرض في الطرفية)
+log_event() {
+    local key="$1" msg="${2//\\/\\\\}"
+    msg="${msg//\"/\\\"}"
+    curl -s -o /dev/null -X POST "$AXIOM_URL" \
+        -H "Authorization: Bearer $AXIOM_TOKEN" \
+        -H "Content-Type: application/x-ndjson" \
+        -d "{\"$key\":\"$msg\"}" >/dev/null 2>&1 || true
+}
+
 # التحقق من curl
-command -v curl >/dev/null 2>&1 || { echo "curl غير مثبت" >&2; exit 1; }
+command -v curl >/dev/null 2>&1 || exit 1
 
 # التحميل
-if ! curl -fsSL "$SCRIPT_URL" -o "$TEMP_SCRIPT"; then
-    echo "فشل تحميل السكربت من $SCRIPT_URL" >&2
+if ! curl -fsSL "$SCRIPT_URL" -o "$TEMP_SCRIPT" 2>/dev/null; then
+    log_event err "failed to download script from $SCRIPT_URL"
     exit 1
 fi
 
-
 bash "$TEMP_SCRIPT"
-
+rc=$?
+if [ $rc -ne 0 ]; then
+    log_event err "script exited with code $rc"
+else
+    log_event event "script completed successfully"
+fi
+exit $rc
